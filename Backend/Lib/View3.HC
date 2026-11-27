@@ -17,6 +17,7 @@ F64 v3_px[12],v3_py[12],v3_pz[12];	//the polygon scratch: world coordinates of t
 I64 v3_edge=-1,v3_th=1;			//edge colour (-1: none) and its thickness
 I64 v3_ink=0;				//the colour of shadows and outlines drawn by V3Box and V3Prism
 F64 v3_lampx=0,v3_lampz=0;		//where the light is, for cast shadows
+I64 v3_npoly=0,v3_nline=0;		//polygons and lines drawn since the game last zeroed these: the edge budget a frame spends
 
 F64 V3Min(F64 a,F64 b)
 {
@@ -89,11 +90,13 @@ U0 V3Poly(CDC *dc,I64 n,I64 col)
     py[i]=V3_MIDY-ToI64(oy[i]*V3_F/oz[i]);
   }
   dc->color=col;
+  v3_npoly++;
   GxPoly(dc,m,px,py);
   if (v3_edge>=0) {
     dc->color=v3_edge;
     for (i=0;i<m;i++) {
       j=(i+1)%m;
+      v3_nline++;
       GxLine(dc,px[i],py[i],px[j],py[j],v3_th);
     }
   }
@@ -108,6 +111,7 @@ U0 V3Line(CDC *dc,I64 col,F64 x1,F64 y1,F64 z1,F64 x2,F64 y2,F64 z2)
   if (az<V3_NEAR) { t=(V3_NEAR-az)/(bz-az); ax=ax+(bx-ax)*t; ay=ay+(by-ay)*t; az=V3_NEAR; }
   if (bz<V3_NEAR) { t=(V3_NEAR-bz)/(az-bz); bx=bx+(ax-bx)*t; by=by+(ay-by)*t; bz=V3_NEAR; }
   dc->color=col;
+  v3_nline++;
   GxLine(dc,V3_MIDX+ToI64(ax*V3_F/az),V3_MIDY-ToI64(ay*V3_F/az),V3_MIDX+ToI64(bx*V3_F/bz),V3_MIDY-ToI64(by*V3_F/bz),1);
 }
 
