@@ -106,3 +106,16 @@ with the letter it reports.
 - `dist` needs the ISO only to build; a bundle does not contain it (the installed disk is TempleOS).
 - The boot ISO is not in this repository. The upstream tree here is source; booting it needs the ISO, which the
   compiler in this tree cannot produce without already running TempleOS.
+
+
+## The shared runtime (`Lib/`)
+
+`Lib/Load.HC` is include-guarded; a game does `#include "::/Home/Backend/Lib/Load"` (the staged tree and the bundle both carry `Backend/Lib`).
+
+| Module | What it gives | State |
+|---|---|---|
+| `Host.HC` | `HostLog`, `HostDone`, `HostDocDump`: the serial verdict | verified (all games) |
+| `Gfx.HC` | `GxPoly` (convex scanline polygon), `GxLine` (thick line) | verified (Last Frequency suite; ThirdTemple still compiles) |
+| `View3.HC` | a software 3D view: one camera, near-plane-clipped painter's polygons, `V3Box`, `V3Prism`, `V3Wall`, `V3Line`, flat cast shadows, cel-style edge lines | verified (Last Frequency's first-person tower) |
+
+Nothing else is lifted yet. Next candidates, in order of how little game is in them: the UI target system (rectangles, hover, Tab and arrows, Enter), the input poll with test injection, the palette with a dim level.

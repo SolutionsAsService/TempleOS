@@ -16,6 +16,32 @@
       "tests_run_in_templeos": true,
       "next": "play-test the slice: dialogue line width after name substitution, HUD clipping; T1 (drawing) and T2 (keys) still need a person",
       "note": "2026-11-10: Load.HC compiles in TempleOS V5.03 (0 errors, 19 warnings, about 45 s under TCG); Tests/Auto PASS (T3 FILE, T4 MEM, TWORLD); title, rooms, dialogue, notebook, standoff and a scrolling street drawn at 20-33 FPS"
+    },
+    {
+      "id": "last-frequency",
+      "repo": "SolutionsAsService/last-frequency",
+      "branch": "main",
+      "stage": "vertical-slice",
+      "host_check": "pass",
+      "compiled_in_templeos": true,
+      "tests_run_in_templeos": true,
+      "uses_lib": [
+        "Gfx",
+        "View3"
+      ],
+      "next": "a person plays the first-person tower and the paper tasks (G4); interiors graded C+ by the owner: continue the concept-art direction; the owner's flavor.md is the next content source",
+      "note": "2026-11-27: Load.HC compiles with Backend/Lib in TempleOS V5.03; Tests/Auto passes (night solver, UI by keys and mouse, save/load, 14-sprite silhouette metrics, telescope, first-person target projection, mood table, paper tasks) with BACKEND_OK; 52 screenshots from the real OS. The first-person renderer was lifted into Lib/View3.HC."
+    },
+    {
+      "id": "roseblood",
+      "repo": "SolutionsAsService/roseblood",
+      "branch": "main",
+      "stage": "prototype",
+      "host_check": "pass",
+      "compiled_in_templeos": true,
+      "tests_run_in_templeos": true,
+      "next": "set aside by the owner (2026-11-27: too close to another game); keep as a second platformer-shaped consumer of the Lib when the Lib has input and tilemap modules",
+      "note": "2026-11-26: built and run in TempleOS V5.03 with screenshots; not developed further."
     }
   ]
 }

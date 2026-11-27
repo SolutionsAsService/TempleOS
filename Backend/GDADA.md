@@ -43,3 +43,17 @@ A claim about a gate is written with the gate's number and what produced it. "Wo
 4. Lift the generic parts of ThirdTemple (`Palette`, `Dialogue`, `Save`, the input loop, `Audio`) into `Lib/`.
 5. A second game in the registry, to prove the backend is not shaped to one game.
 6. ~~Turn the manager into a skill~~ done in `SolutionsAsService/gdada` (`registry.json`, `scripts/gdada_next.mjs`, gates G0-G5). This file now holds only the backend-side view.
+
+## Decision record D2 (2026-11-27): lift the first-person 3D view into `Lib/`
+
+- **Move:** frontier item 4 ("lift the generic parts into `Lib/`") and item 5 ("a second game in the registry").
+- **Options:** (a) leave each game's drawing code in the game: refused, it is what the Lib is for; (b) lift everything of The Last Frequency's
+  that looks generic (palette, input loop, UI targets, drawing toolkit): too wide for one step and the game's palette and screen constants are
+  woven through them; (c) lift the one module that has no game in it, the software 3D view (`View3.HC`: camera, near-plane clipping, painter's
+  polygons, boxes, prisms, flat cast shadows), plus the two primitives it needs (`Gfx.HC`: `GxPoly`, `GxLine`): **chosen**.
+- **Measurement:** with the Lib extended, The Last Frequency compiles and its whole suite passes in TempleOS V5.03 (`BACKEND_OK`, 0 fails,
+  including the test that projects every floor's targets from the same boxes the picture draws), and ThirdTemple still compiles with the extended
+  Lib (`TempleOS verdict PASS`), so the Lib does not collide with an existing game. Prefixes are `V3`/`v3_` and `Gx`, so a game's own `Box`,
+  `Poly` or `Cam` cannot clash. `Lib/Load.HC` is include-guarded, so a game may include it itself (the bundle needs that) as well as AUTOTEST.
+- **Not measured:** frame time on real hardware; a second game that uses `View3` (the registry now has two other games, neither uses it).
+- **Result:** KEEP. Registry: `last-frequency` (gates G0-G3 passed with TempleOS evidence; G4 bot-played only) and `roseblood` (G3, parked).
