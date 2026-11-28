@@ -192,3 +192,38 @@ U0 V3Prism(CDC *dc,F64 bx,F64 bz,F64 r,F64 y0,F64 h,I64 c0,I64 c1,I64 c2,Bool ba
   v3_edge=-1;
 }
 
+U0 V3Cyl(CDC *dc,F64 bx,F64 bz,F64 r,F64 y0,F64 h,I64 c0,I64 c1,I64 cm,I64 c2,I64 n)
+{//A smooth column of n facets (16 reads as round).  Cel-shaded by the angle to the lamp (v3_lampx, v3_lampz): a lit tone c1, a mid tone cm, a shade tone c2,
+ //with hard terminators; no seams between facets of one tone; ink only on the silhouette, on each terminator and round the top (c0).
+  I64 j,tone,prev=-1,pv,nv;
+  F64 a0,a1,am,x0,z0,x1,z1,mx,mz,nx,nz,dx,dz,l,dot;
+  Bool vis[40];
+  if (n>40) n=40;
+  for (j=0;j<n;j++) {
+    am=2.0*pi*(j+0.5)/n;
+    mx=bx+r*Sin(am); mz=bz+r*Cos(am);
+    vis[j]=V3Facing(mx,mz,Sin(am),Cos(am));
+  }
+  v3_edge=-1;
+  for (j=0;j<n;j++)
+    if (vis[j]) {
+      a0=2.0*pi*j/n; a1=2.0*pi*(j+1)/n; am=(a0+a1)/2.0;
+      x0=bx+r*Sin(a0); z0=bz+r*Cos(a0); x1=bx+r*Sin(a1); z1=bz+r*Cos(a1);
+      nx=Sin(am); nz=Cos(am);
+      mx=bx+r*nx; mz=bz+r*nz;
+      dx=v3_lampx-mx; dz=v3_lampz-mz; l=Sqrt(dx*dx+dz*dz)+0.001;
+      dot=(dx*nx+dz*nz)/l;
+      tone=c2;
+      if (dot>0.55) tone=c1;
+      else if (dot>-0.1) tone=cm;
+      V3Wall(dc,tone,x0,z0,x1,z1,y0,y0+h);
+      pv=(j+n-1)%n; nv=(j+1)%n;
+      if (!vis[pv] || tone!=prev) V3Line(dc,v3_ink,x0,y0,z0,x0,y0+h,z0);
+      if (!vis[nv]) V3Line(dc,v3_ink,x1,y0,z1,x1,y0+h,z1);
+      prev=tone;
+    } else prev=-1;
+  if (V3_EYE>y0+h) {
+    for (j=0;j<n && j<12;j++) { v3_px[j]=bx+r*Sin(2.0*pi*j/12.0); v3_py[j]=y0+h; v3_pz[j]=bz+r*Cos(2.0*pi*j/12.0); }
+    v3_edge=v3_ink; V3Poly(dc,12,c0); v3_edge=-1;
+  }
+}
