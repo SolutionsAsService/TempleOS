@@ -227,3 +227,20 @@ U0 V3Cyl(CDC *dc,F64 bx,F64 bz,F64 r,F64 y0,F64 h,I64 c0,I64 c1,I64 cm,I64 c2,I6
     v3_edge=v3_ink; V3Poly(dc,12,c0); v3_edge=-1;
   }
 }
+
+U0 V3Wall4(CDC *dc,I64 col,F64 x0,F64 y0,F64 z0,F64 x1,F64 y1,F64 z1,F64 x2,F64 y2,F64 z2,F64 x3,F64 y3,F64 z3)
+{//Any convex quad given by four world points (reveals, openings, skewed panels).
+  v3_px[0]=x0; v3_py[0]=y0; v3_pz[0]=z0;
+  v3_px[1]=x1; v3_py[1]=y1; v3_pz[1]=z1;
+  v3_px[2]=x2; v3_py[2]=y2; v3_pz[2]=z2;
+  v3_px[3]=x3; v3_py[3]=y3; v3_pz[3]=z3;
+  V3Poly(dc,4,col);
+}
+
+U0 V3Tri(CDC *dc,I64 col,F64 x0,F64 y0,F64 z0,F64 x1,F64 y1,F64 z1,F64 x2,F64 y2,F64 z2)
+{
+  v3_px[0]=x0; v3_py[0]=y0; v3_pz[0]=z0;
+  v3_px[1]=x1; v3_py[1]=y1; v3_pz[1]=z1;
+  v3_px[2]=x2; v3_py[2]=y2; v3_pz[2]=z2;
+  V3Poly(dc,3,col);
+}

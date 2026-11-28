@@ -116,6 +116,6 @@ with the letter it reports.
 |---|---|---|
 | `Host.HC` | `HostLog`, `HostDone`, `HostDocDump`: the serial verdict | verified (all games) |
 | `Gfx.HC` | `GxPoly` (convex scanline polygon), `GxLine` (thick line) | verified (Last Frequency suite; ThirdTemple still compiles) |
-| `View3.HC` | a software 3D view: one camera, near-plane-clipped painter's polygons, `V3Box`, `V3Prism`, `V3Wall`, `V3Line`, flat cast shadows, cel-style edge lines, edge counters (`v3_npoly`, `v3_nline`) for the edge budget, `V3Cyl` (a smooth column with three flat tones by the angle to the lamp, ink only on the silhouette and terminators) | verified (Last Frequency's first-person tower) |
+| `View3.HC` | a software 3D view: one camera, near-plane-clipped painter's polygons, `V3Box`, `V3Prism`, `V3Wall`, `V3Line`, flat cast shadows, cel-style edge lines, edge counters (`v3_npoly`, `v3_nline`) for the edge budget, `V3Wall4`/`V3Tri` (any convex quad or triangle, for reveals and openings), `V3Cyl` (a smooth column with three flat tones by the angle to the lamp, ink only on the silhouette and terminators) | verified (Last Frequency's first-person tower) |
 
 Nothing else is lifted yet. Next candidates, in order of how little game is in them: the UI target system (rectangles, hover, Tab and arrows, Enter), the input poll with test injection, the palette with a dim level.
